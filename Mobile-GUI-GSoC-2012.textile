@@ -1,0 +1,72 @@
+h1. Mobile GUI GSoC 2012
+
+
+h2. Goal
+
+The aim of this project is to create a new GUI for QGIS with basic functionality for using on small touch-screen Android devices.
+
+You can get more information from my "GSoC proposal":https://google-melange.appspot.com/gsoc/proposal/review/google/gsoc2012/rcarrillo/1
+
+
+h3. Mockups
+
+Here is the expected result attachment:qgis_mockups.tar.gz
+
+
+h2. Current state
+
+"Screenshots":http://rcarrillo.org/screenshots.tar.gz
+
+"Last build 21/08/12":http://rcarrillo.org/qgis-debug.apk
+
+There are some bugs and TODOs below.
+
+
+h2. Development
+
+h3. How it works
+
+The app is developed with "Qt Quick":http://doc-snapshot.qt-project.org/4.8/qtquick.html, and "QGIS core":http://qgis.org/api/group__core.html of course.
+
+There are two parts, the GUI and some C++ classes that use QGIS core.
+
+# The GUI is made completely with QML and consists of dialogs, buttons, text fields, animations, etc.
+# The C++ part do the actual work: adding layers, creating spatialite databases, the map tools, etc. This part is based STRONGLY on the desktop QGIS app, even there are some copied files with only a couple of modified lines. 
+
+Each part is isolated, but the Qt Quick runtime environment provides bindings that allows to expose data from C++ to QML and viceversa. You can read some useful documentation here:
+"Extending QML":http://doc-snapshot.qt-project.org/4.8/qml-extending.html
+"Binding QML and C++":http://doc-snapshot.qt-project.org/4.8/qtbinding.html
+
+h3. Source
+
+Due to inactivity the project is now at "mbernasocchi's Github":https://github.com/mbernasocchi/Quantum-GIS/tree/mobileapp-qml
+
+OLD: The project is hosted on "Github":https://github.com/racarrillo/Quantum-GIS. All the code related with the mobile app is in src/mobileapp/
+
+
+h3. Map
+
+Render the current visible layers. I use QgsMapCanvas and expose it to QML through QGraphicsProxy.
+
+On this page you can:
+* Zoom and pan the map using gestures.
+* Select a tool to edit the features.
+* Use the GPS for adding features.
+
+
+h3. Legend
+
+Show the list of loaded layers using a ListView on QML. A ListModel is needed, so I implemented a QAbstractListModel that have a reference to the loaded layers and a reference to the map canvas.
+
+On this page you can:
+* Add and delete layers.
+* Enable/disable visibility and editing of a layer.
+
+*Todo*
+* Reorder layers.
+* Custom form support (QML forms?).
+
+h3. General todos
+
+* Style for message boxes.
+* Use a declarative extension to add custom QML types and exposed Qgis classes.
