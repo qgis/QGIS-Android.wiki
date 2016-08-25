@@ -1,1 +1,1 @@
-Welcome to the QGIS-Android wiki!
+[All apk](http://qgis.org/downloads/android)
