@@ -1,4 +1,4 @@
-this is the latest wiki page for QGIS on Android, for the Google summer of code project page, please visit: QGIS_Mobile_GSoC_2011
+this is the latest wiki page for QGIS on Android, for the Google summer of code project page, please visit: [[QGIS-Mobile-GSoC-2011]]
 
 h2. Package names
 
